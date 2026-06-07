@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>So Sánh Văn Bản - D.T.Chánh</title>
+  <style>
+    :root {
+      --bg-color: #f8f9fb;
+      --text-color: #333333;
+      --text-muted: #666666;
+      --primary-color: #0000ff;
+      --accent-color: #9bb8ff;
+      --accent-bg: #eef3ff;
+      --accent-text: #1f2c4b;
+      --secondary-bg: #f3f4f7;
+      --secondary-border: #d0d4dc;
+      --secondary-text: #333333;
+      --danger-bg: #ffebeb;
+      --danger-border: #ffb3b3;
+      --danger-text: #c62828;
+      --panel-bg: #ffffff;
+      --border-color: #cccccc;
+      --border-color-light: #dddddd;
+      --border-radius: 0.5rem;
+      --mark-bg: #fff3bf;
+
+      --color-success: #2e7d32;
+      --color-danger: #c62828;
+      --color-empty: #555555;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    html {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-color);
+    }
+
+    body {
+      margin: 0;
+      padding: 1rem;
+      padding-bottom: 5rem;
+      color: var(--text-color);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1.1rem;
+      font-weight: normal;
+    }
+
+    h1 {
+      margin: 0 0 0.4rem 0;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      text-align: center;
+    }
+
+    .author {
+      font-style: normal;
+      font-size: 1.2rem;
+      text-align: right;
+      color: #000000;
+      margin: 0 0 0.8rem 0;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 0.4rem 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .label-row label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 0.8rem;
+      background-color: var(--primary-color);
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    .btn {
+      font-size: 0.9rem;
+      padding: 0.15rem 0.5rem;
+      background: var(--accent-bg);
+      border: 2px solid var(--accent-color);
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      color: var(--accent-text);
+    }
+
+    .btn.secondary {
+      border-color: var(--secondary-border);
+      background: var(--secondary-bg);
+      color: var(--secondary-text);
+    }
+
+    .btn.danger {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    textarea {
+      width: 100%;
+      margin: 0 0 0.8rem 0;
+      min-height: 7.5rem;
+      border: 2px solid var(--border-color);
+      padding: 0.5rem;
+      background: var(--panel-bg);
+      color: var(--text-color);
+      outline: none;
+      resize: vertical;
+      border-radius: var(--border-radius);
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    textarea:focus {
+      box-shadow: inset 0 0 0 1px var(--accent-color);
+      border-color: var(--accent-color);
+    }
+
+    textarea.drag-over {
+      border-color: var(--primary-color);
+      background-color: var(--accent-bg);
+      box-shadow: inset 0 0 0 2px var(--accent-color);
+    }
+
+    .options {
+      margin: 0 0 0.8rem 0;
+      font-size: 1rem;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.25rem;
+      font-size: 1rem;
+    }
+
+    .option input {
+      margin: 0;
+    }
+
+    .result {
+      margin: 0;
+      padding: 0.8rem 0 0 0;
+    }
+
+    .status {
+      display: inline-block;
+      margin: 0 0 0.4rem 0;
+      padding: 0.25rem 0.4rem;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    .status.match {
+      color: var(--color-success);
+    }
+
+    .status.different {
+      color: var(--color-danger);
+    }
+
+    .status.empty {
+      color: var(--color-empty);
+    }
+
+    .meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0 0 0.4rem 0;
+    }
+
+    .preview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+    }
+
+    .panel {
+      background: var(--panel-bg);
+      padding: 0.4rem;
+      min-height: 5rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 1.1rem;
+      border: 2px solid var(--border-color-light);
+      border-radius: var(--border-radius);
+    }
+
+    .panel h3 {
+      margin: 0 0 0.25rem;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-weight: bold;
+    }
+
+    mark {
+      background: var(--mark-bg);
+      padding: 0 0.1rem;
+      border-radius: 0.15rem;
+    }
+
+    @media (max-width: 720px) {
+      .preview {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>So Sánh Văn Bản</h1>
+  <div class="author">D.T.Chánh</div>
+
+  <div class="label-row">
+    <label for="strA">A</label>
+    <button class="btn" onclick="openFile('strA')">Chọn File</button>
+    <button class="btn secondary" onclick="pasteText('strA')">Dán</button>
+    <button class="btn danger" onclick="clearText('strA')">Xoá</button>
+  </div>
+  <textarea id="strA" placeholder="Nhập văn bản A..."></textarea>
+
+  <div class="label-row">
+    <label for="strB">B</label>
+    <button class="btn" onclick="openFile('strB')">Chọn File</button>
+    <button class="btn secondary" onclick="pasteText('strB')">Dán</button>
+    <button class="btn danger" onclick="clearText('strB')">Xoá</button>
+  </div>
+  <textarea id="strB" placeholder="Nhập văn bản B..."></textarea>
+
+  <div class="options">
+    <label class="option">
+      <input type="checkbox" id="caseSensitive" />
+      Phân biệt chữ hoa/thường
+    </label>
+    <label class="option">
+      <input type="checkbox" id="trimEdges" checked />
+      Bỏ qua khoảng trống và xuống dòng ở đầu/cuối văn bản
+    </label>
+  </div>
+
+  <div id="result" class="result" aria-live="polite"></div>
+
+  <input type="file" id="fileInput" style="display:none"
+    accept="text/*,.txt,.md,.markdown,.csv,.tsv,.log,.json,.xml,.html,.htm,.ini,.conf,.cfg,.yaml,.yml,.rst" />
+
+  <script>
+    const $ = s => document.querySelector(s);
+
+    function preprocess(input, { trimEdges, caseSensitive }) {
+      let s = String(input);
+      if (trimEdges) s = s.trim();
+      if (!caseSensitive) s = s.toLocaleLowerCase('vi');
+      return s;
+    }
+
+    function firstDiffIndex(a, b) {
+      const minLen = Math.min(a.length, b.length);
+      for (let i = 0; i < minLen; i++) if (a[i] !== b[i]) return i;
+      return a.length === b.length ? -1 : minLen;
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function highlightDiffs(a, b) {
+      const len = Math.max(a.length, b.length);
+      let outA = '', outB = '';
+      for (let i = 0; i < len; i++) {
+        const ca = a[i] ?? '', cb = b[i] ?? '';
+        if (ca === cb) {
+          outA += escapeHtml(ca);
+          outB += escapeHtml(cb);
+        } else {
+          if (ca) outA += `<mark>${escapeHtml(ca)}</mark>`;
+          if (cb) outB += `<mark>${escapeHtml(cb)}</mark>`;
+        }
+      }
+      return { a: outA, b: outB };
+    }
+
+    function compare() {
+      const rawA = $('#strA').value;
+      const rawB = $('#strB').value;
+      const options = {
+        caseSensitive: $('#caseSensitive').checked,
+        trimEdges: $('#trimEdges').checked
+      };
+
+      if (!rawA || !rawB) {
+        $('#result').innerHTML = `<div class="status empty">Chưa nhập đủ dữ liệu để so sánh</div>`;
+        return;
+      }
+
+      const processedA = preprocess(rawA, options);
+      const processedB = preprocess(rawB, options);
+      const idx = firstDiffIndex(processedA, processedB);
+      const isEqual = idx === -1;
+
+      const resultDiv = $('#result');
+
+      const statusEl = `<div class="status ${isEqual ? 'match' : 'different'}">${isEqual ? 'Hai văn bản giống nhau' : 'Hai văn bản KHÁC nhau'
+        }</div>`;
+      const metaEl = isEqual ? '' : `<div class="meta">Vị trí khác đầu tiên: ${idx}</div>`;
+      const diff = highlightDiffs(processedA, processedB);
+      const previewEl = `<div class="preview">
+        <div class="panel"><h3>A: ${processedA.length} ký tự</h3>${diff.a}</div>
+        <div class="panel"><h3>B: ${processedB.length} ký tự</h3>${diff.b}</div>
+      </div>`;
+
+      resultDiv.innerHTML = statusEl + metaEl + previewEl;
+    }
+
+    // Tự động so sánh khi nhập/đổi tùy chọn
+    ['input', 'change'].forEach(evt => {
+      $('#strA').addEventListener(evt, compare);
+      $('#strB').addEventListener(evt, compare);
+      $('#caseSensitive').addEventListener(evt, compare);
+      $('#trimEdges').addEventListener(evt, compare);
+    });
+
+    compare(); // Khởi tạo giao diện
+
+    function openFile(targetId) {
+      const fileInput = $('#fileInput');
+      fileInput.value = '';
+      fileInput.onchange = () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = e => {
+          const content = String(e.target.result);
+          document.getElementById(targetId).value = content;
+          compare();
+        };
+        reader.readAsText(file, 'utf-8');
+      };
+      fileInput.click();
+    }
+
+    function clearText(targetId) {
+      const el = document.getElementById(targetId);
+      el.value = '';
+      compare();
+      el.focus();
+    }
+
+    async function pasteText(targetId) {
+      try {
+        const text = await navigator.clipboard.readText();
+        const el = document.getElementById(targetId);
+        el.value = text;
+        compare();
+        el.focus();
+      } catch (err) {
+        console.error('Không thể đọc dữ liệu từ clipboard: ', err);
+      }
+    }
+
+    // Xử lý kéo thả file vào ô nhập
+    ['strA', 'strB'].forEach(id => {
+      const textarea = document.getElementById(id);
+
+      textarea.addEventListener('dragenter', e => {
+        e.preventDefault();
+        textarea.classList.add('drag-over');
+      });
+
+      textarea.addEventListener('dragover', e => {
+        e.preventDefault();
+        textarea.classList.add('drag-over');
+      });
+
+      textarea.addEventListener('dragleave', () => {
+        textarea.classList.remove('drag-over');
+      });
+
+      textarea.addEventListener('drop', e => {
+        e.preventDefault();
+        textarea.classList.remove('drag-over');
+
+        const file = e.dataTransfer.files && e.dataTransfer.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = evt => {
+          textarea.value = String(evt.target.result);
+          compare();
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+    });
+  </script>
+</body>
+
+</html>
