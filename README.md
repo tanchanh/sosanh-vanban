@@ -30,5 +30,5 @@ Một ứng dụng web tiện ích chạy trực tiếp trên trình duyệt, gi
 
 ## 📝 Thông Tin Phát Triển
 
-* **Tác giả:** D.T.Chánh
+* **Tác giả:** Dương Tấn Chánh
 * **Mã nguồn:** HTML5, CSS3, JavaScript Thuần (Vanilla JS - Không phụ thuộc thư viện ngoài)
