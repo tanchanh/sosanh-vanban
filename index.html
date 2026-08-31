@@ -1,222 +1,372 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>So Sánh Văn Bản - D.T.Chánh</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>So Sánh Văn Bản - Dương Tấn Chánh</title>
   <style>
-    :root {
-      --bg-color: #f8f9fb;
-      --text-color: #333333;
-      --text-muted: #666666;
-      --primary-color: #0000ff;
-      --accent-color: #9bb8ff;
-      --accent-bg: #eef3ff;
-      --accent-text: #1f2c4b;
-      --secondary-bg: #f3f4f7;
-      --secondary-border: #d0d4dc;
-      --secondary-text: #333333;
-      --danger-bg: #ffebeb;
-      --danger-border: #ffb3b3;
-      --danger-text: #c62828;
-      --panel-bg: #ffffff;
-      --border-color: #cccccc;
-      --border-color-light: #dddddd;
-      --border-radius: 0.5rem;
-      --mark-bg: #fff3bf;
-
-      --color-success: #2e7d32;
-      --color-danger: #c62828;
-      --color-empty: #555555;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
+      padding: 0;
     }
 
-    html {
-      margin: 0;
-      padding: 0;
-      background: var(--bg-color);
+    :root {
+      --color-blue: #0066B6;
+      --color-purple: #4020D0;
+      --color-lime: #7FDD0F;
+      --color-green: #009911;
+      --color-orange: #EE6000;
+      --color-red: #FF2040;
+      --color-black: #000000;
+      --color-dark: #1A1A1A;
+      --color-charcoal: #262626;
+      --color-gray: #CCCCCC;
+      --color-white: #FFFFFF;
     }
 
     body {
-      margin: 0;
-      padding: 1rem;
-      padding-bottom: 5rem;
-      color: var(--text-color);
+      background-color: var(--color-white);
+      color: var(--color-dark);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 1.1rem;
+      font-size: 1.0rem;
       font-weight: normal;
+      line-height: 1.5;
+      padding: 0.5rem;
+      padding-bottom: 5rem;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      hyphens: none;
     }
 
     h1 {
-      margin: 0 0 0.4rem 0;
       font-size: 1.5rem;
       font-weight: bold;
-      color: var(--primary-color);
       text-align: center;
+      color: var(--color-blue);
+      margin-bottom: 0.2rem;
     }
 
-    .author {
-      font-style: normal;
+    .author-name {
       font-size: 1.2rem;
+      font-style: normal;
+      font-weight: normal;
       text-align: right;
-      color: #000000;
-      margin: 0 0 0.8rem 0;
+      color: var(--color-black);
+      margin-bottom: 0.8rem;
     }
 
-    .label-row {
+    .section-block {
+      margin-bottom: 0.8rem;
+    }
+
+    .toolbar-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
-      margin: 0 0 0.4rem 0;
-      font-size: 0.9rem;
-      color: var(--text-muted);
+      gap: 0.4rem;
+      margin-bottom: 0.4rem;
     }
 
-    .label-row label {
+    .label-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 1.6rem;
-      height: 1.6rem;
-      border-radius: 0.8rem;
-      background-color: var(--primary-color);
-      color: #ffffff;
-      font-size: 1.1rem;
+      width: 1.8rem;
+      height: 1.8rem;
+      border-radius: 0.9rem;
+      background-color: var(--color-blue);
+      color: var(--color-white);
       font-weight: bold;
+      font-size: 1.0rem;
+      cursor: pointer;
+    }
+
+    .label-title {
+      font-weight: bold;
+      color: var(--color-charcoal);
+      margin-right: 0.4rem;
+      cursor: pointer;
     }
 
     .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.6rem;
       font-size: 0.9rem;
-      padding: 0.15rem 0.5rem;
-      background: var(--accent-bg);
-      border: 2px solid var(--accent-color);
-      border-radius: var(--border-radius);
+      font-weight: bold;
       cursor: pointer;
-      color: var(--accent-text);
+      border: 2px solid var(--color-blue);
+      background-color: var(--color-white);
+      color: var(--color-blue);
+      border-radius: 0.3rem;
+      transition: background-color 0.2s, color 0.2s;
     }
 
-    .btn.secondary {
-      border-color: var(--secondary-border);
-      background: var(--secondary-bg);
-      color: var(--secondary-text);
+    .btn svg {
+      width: 1.0rem;
+      height: 1.0rem;
+      fill: currentColor;
     }
 
-    .btn.danger {
-      border-color: var(--danger-border);
-      background: var(--danger-bg);
-      color: var(--danger-text);
+    .btn:hover {
+      background-color: var(--color-blue);
+      color: var(--color-white);
     }
 
-    textarea {
+    .btn-secondary {
+      border-color: var(--color-charcoal);
+      color: var(--color-charcoal);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--color-charcoal);
+      color: var(--color-white);
+    }
+
+    .btn-danger {
+      border-color: var(--color-red);
+      color: var(--color-red);
+    }
+
+    .btn-danger:hover {
+      background-color: var(--color-red);
+      color: var(--color-white);
+    }
+
+    .btn-action {
+      border-color: var(--color-purple);
+      color: var(--color-purple);
+    }
+
+    .btn-action:hover {
+      background-color: var(--color-purple);
+      color: var(--color-white);
+    }
+
+    .middle-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin: 0.6rem 0;
+    }
+
+    .text-input-area {
       width: 100%;
-      margin: 0 0 0.8rem 0;
       min-height: 7.5rem;
-      border: 2px solid var(--border-color);
       padding: 0.5rem;
-      background: var(--panel-bg);
-      color: var(--text-color);
+      font-family: inherit;
+      font-size: 1.0rem;
+      color: var(--color-dark);
+      background-color: var(--color-white);
+      border: 2px solid var(--color-gray);
+      border-radius: 0.3rem;
       outline: none;
       resize: vertical;
-      border-radius: var(--border-radius);
-      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    textarea:focus {
-      box-shadow: inset 0 0 0 1px var(--accent-color);
-      border-color: var(--accent-color);
+    .text-input-area:focus {
+      border-color: var(--color-blue);
     }
 
-    textarea.drag-over {
-      border-color: var(--primary-color);
-      background-color: var(--accent-bg);
-      box-shadow: inset 0 0 0 2px var(--accent-color);
+    .text-input-area.drag-over {
+      border-color: var(--color-purple);
+      background-color: var(--color-white);
     }
 
-    .options {
-      margin: 0 0 0.8rem 0;
-      font-size: 1rem;
-    }
-
-    .option {
+    .options-grid {
       display: flex;
+      flex-wrap: wrap;
+      gap: 1.0rem;
+      margin: 0.8rem 0;
+      padding: 0.5rem;
+      border: 2px solid var(--color-gray);
+      border-radius: 0.3rem;
+      background-color: var(--color-white);
+    }
+
+    .option-item {
+      display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      margin-bottom: 0.25rem;
-      font-size: 1rem;
+      cursor: pointer;
+      font-size: 0.95rem;
+      color: var(--color-charcoal);
     }
 
-    .option input {
-      margin: 0;
+    .option-item input[type="checkbox"],
+    .option-item input[type="radio"] {
+      cursor: pointer;
+      width: 1.0rem;
+      height: 1.0rem;
+      accent-color: var(--color-blue);
     }
 
-    .result {
-      margin: 0;
-      padding: 0.8rem 0 0 0;
+    .result-container {
+      margin-top: 0.8rem;
     }
 
-    .status {
-      display: inline-block;
-      margin: 0 0 0.4rem 0;
-      padding: 0.25rem 0.4rem;
-      font-size: 1rem;
+    .status-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.5rem;
+      border: 2px solid var(--color-gray);
+      border-radius: 0.3rem;
+      font-size: 1.0rem;
       font-weight: bold;
+      margin-bottom: 0.6rem;
     }
 
-    .status.match {
-      color: var(--color-success);
+    .status-content {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
-    .status.different {
-      color: var(--color-danger);
+    .status-banner svg {
+      width: 1.4rem;
+      height: 1.4rem;
+      flex-shrink: 0;
     }
 
-    .status.empty {
-      color: var(--color-empty);
+    .status-match {
+      border-color: var(--color-green);
+      color: var(--color-green);
+      background-color: var(--color-white);
     }
 
-    .meta {
+    .status-match svg {
+      fill: var(--color-green);
+    }
+
+    .status-diff {
+      border-color: var(--color-red);
+      color: var(--color-red);
+      background-color: var(--color-white);
+    }
+
+    .status-diff svg {
+      fill: var(--color-red);
+    }
+
+    .status-warning {
+      border-color: var(--color-orange);
+      color: var(--color-orange);
+      background-color: var(--color-white);
+    }
+
+    .status-warning svg {
+      fill: var(--color-orange);
+    }
+
+    .stats-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
       font-size: 0.9rem;
-      color: var(--text-muted);
-      margin: 0 0 0.4rem 0;
+      color: var(--color-charcoal);
     }
 
-    .preview {
+    .stat-card {
+      border: 2px solid var(--color-gray);
+      padding: 0.5rem;
+      border-radius: 0.3rem;
+      background-color: var(--color-white);
+    }
+
+    .stat-card strong {
+      color: var(--color-black);
+    }
+
+    .preview-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.4rem;
+      gap: 0.5rem;
     }
 
-    .panel {
-      background: var(--panel-bg);
-      padding: 0.4rem;
-      min-height: 5rem;
+    .diff-panel {
+      border: 2px solid var(--color-gray);
+      border-radius: 0.3rem;
+      padding: 0.5rem;
+      background-color: var(--color-white);
+    }
+
+    .diff-panel h3 {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 0.4rem;
+      color: var(--color-black);
+      border-bottom: 2px solid var(--color-gray);
+      padding-bottom: 0.2rem;
+    }
+
+    .diff-content {
+      font-family: inherit;
+      font-size: 1.0rem;
       white-space: pre-wrap;
       word-break: break-word;
-      font-size: 1.1rem;
-      border: 2px solid var(--border-color-light);
-      border-radius: var(--border-radius);
+      line-height: 1.6;
+      min-height: 5rem;
     }
 
-    .panel h3 {
-      margin: 0 0 0.25rem;
-      font-size: 1.1rem;
-      color: var(--text-muted);
+    mark.del {
+      background-color: var(--color-white);
+      color: var(--color-red);
+      border-bottom: 2px solid var(--color-red);
       font-weight: bold;
+      text-decoration: line-through;
+      display: inline;
     }
 
-    mark {
-      background: var(--mark-bg);
-      padding: 0 0.1rem;
-      border-radius: 0.15rem;
+    mark.ins {
+      background-color: var(--color-white);
+      color: var(--color-green);
+      border-bottom: 2px solid var(--color-green);
+      font-weight: bold;
+      display: inline;
     }
 
-    @media (max-width: 720px) {
-      .preview {
+    .mark-newline {
+      display: inline-block;
+      font-size: 0.85rem;
+      padding: 0 0.2rem;
+      opacity: 0.75;
+      user-select: none;
+    }
+
+    .toast-alert {
+      position: fixed;
+      bottom: 1.0rem;
+      right: 1.0rem;
+      padding: 0.6rem 1.0rem;
+      border: 2px solid var(--color-red);
+      background-color: var(--color-white);
+      color: var(--color-red);
+      border-radius: 0.3rem;
+      font-weight: bold;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 9999;
+    }
+
+    .toast-alert.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .file-input-hidden {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .preview-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -224,59 +374,127 @@
 </head>
 
 <body>
+
   <h1>So Sánh Văn Bản</h1>
-  <div class="author">D.T.Chánh</div>
+  <div class="author-name">Dương Tấn Chánh</div>
 
-  <div class="label-row">
-    <label for="strA">A</label>
-    <button class="btn" onclick="openFile('strA')">Chọn File</button>
-    <button class="btn secondary" onclick="pasteText('strA')">Dán</button>
-    <button class="btn danger" onclick="clearText('strA')">Xoá</button>
+  <!-- VĂN BẢN A -->
+  <div class="section-block">
+    <div class="toolbar-row">
+      <label for="textA" class="label-badge">A</label>
+      <label for="textA" class="label-title">Văn bản A</label>
+      <button type="button" class="btn" onclick="triggerFileInput('textA')">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 14h-3v3h-2v-3H8v-2h3v-3h2v3h3v2zm-3-7V3.5L18.5 9H13z"/></svg>
+        Chọn tập tin
+      </button>
+      <button type="button" class="btn btn-secondary" onclick="handlePasteText('textA')">
+        <svg viewBox="0 0 24 24"><path d="M19 2h-4.18C14.4 0.84 13.3 0 12 0c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm7 18H5V4h2v3h10V4h2v16z"/></svg>
+        Dán
+      </button>
+      <button type="button" class="btn btn-danger" onclick="handleClearText('textA')">
+        <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+        Xoá
+      </button>
+    </div>
+    <textarea id="textA" class="text-input-area" placeholder="Nhập, dán hoặc kéo thả tập tin/văn bản A vào đây..."></textarea>
   </div>
-  <textarea id="strA" placeholder="Nhập văn bản A..."></textarea>
 
-  <div class="label-row">
-    <label for="strB">B</label>
-    <button class="btn" onclick="openFile('strB')">Chọn File</button>
-    <button class="btn secondary" onclick="pasteText('strB')">Dán</button>
-    <button class="btn danger" onclick="clearText('strB')">Xoá</button>
+  <!-- THANH TÁC VỤ TRUNG TÂM -->
+  <div class="middle-actions">
+    <button type="button" class="btn btn-action" onclick="handleSwapTexts()">
+      <svg viewBox="0 0 24 24"><path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></svg>
+      Hoán đổi A ⇄ B
+    </button>
+    <button type="button" class="btn btn-danger" onclick="handleClearAll()">
+      <svg viewBox="0 0 24 24"><path d="M15 16h4v2h-4zm0-8h7v2h-7zm0 4h6v2h-6zM3 18c0 1.1.9 2 2 2h6c1.1 0 2-.9 2-2V8H3v10zm2-8h6v8H5v-8zm5-6H6L5 5H2v2h12V5h-3z"/></svg>
+      Xoá tất cả
+    </button>
   </div>
-  <textarea id="strB" placeholder="Nhập văn bản B..."></textarea>
 
-  <div class="options">
-    <label class="option">
-      <input type="checkbox" id="caseSensitive" />
-      Phân biệt chữ hoa/thường
+  <!-- VĂN BẢN B -->
+  <div class="section-block">
+    <div class="toolbar-row">
+      <label for="textB" class="label-badge">B</label>
+      <label for="textB" class="label-title">Văn bản B</label>
+      <button type="button" class="btn" onclick="triggerFileInput('textB')">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 14h-3v3h-2v-3H8v-2h3v-3h2v3h3v2zm-3-7V3.5L18.5 9H13z"/></svg>
+        Chọn tập tin
+      </button>
+      <button type="button" class="btn btn-secondary" onclick="handlePasteText('textB')">
+        <svg viewBox="0 0 24 24"><path d="M19 2h-4.18C14.4 0.84 13.3 0 12 0c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm7 18H5V4h2v3h10V4h2v16z"/></svg>
+        Dán
+      </button>
+      <button type="button" class="btn btn-danger" onclick="handleClearText('textB')">
+        <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+        Xoá
+      </button>
+    </div>
+    <textarea id="textB" class="text-input-area" placeholder="Nhập, dán hoặc kéo thả tập tin/văn bản B vào đây..."></textarea>
+  </div>
+
+  <!-- TÙY CHỌN SO SÁNH -->
+  <div class="options-grid">
+    <label class="option-item">
+      <input type="checkbox" id="optCaseSensitive" />
+      Phân biệt chữ hoa / chữ thường
     </label>
-    <label class="option">
-      <input type="checkbox" id="trimEdges" checked />
-      Bỏ qua khoảng trống và xuống dòng ở đầu/cuối văn bản
+    <label class="option-item">
+      <input type="checkbox" id="optTrimEdges" checked />
+      Cắt bỏ khoảng trống và dòng thừa ở đầu/cuối
+    </label>
+    <label class="option-item">
+      <input type="checkbox" id="optIgnoreExtraWhitespace" />
+      Chuẩn hoá nhiều khoảng trắng liên tiếp
+    </label>
+    <label class="option-item">
+      <input type="checkbox" id="optSmartQuotes" />
+      Chuẩn hoá dấu ngoặc kép & dấu gạch ngang
+    </label>
+    <label class="option-item">
+      <input type="radio" name="optDiffMode" value="word" checked />
+      So sánh theo cụm từ
+    </label>
+    <label class="option-item">
+      <input type="radio" name="optDiffMode" value="char" />
+      So sánh chi tiết từng ký tự
     </label>
   </div>
 
-  <div id="result" class="result" aria-live="polite"></div>
+  <!-- KẾT QUẢ SO SÁNH -->
+  <div id="resultOutput" class="result-container" aria-live="polite"></div>
 
-  <input type="file" id="fileInput" style="display:none"
-    accept="text/*,.txt,.md,.markdown,.csv,.tsv,.log,.json,.xml,.html,.htm,.ini,.conf,.cfg,.yaml,.yml,.rst" />
+  <!-- INPUT TẬP TIN ẨN -->
+  <input type="file" id="sharedFileInput" class="file-input-hidden"
+    accept="text/*,.txt,.md,.markdown,.csv,.tsv,.log,.json,.xml,.html,.htm,.ini,.conf,.cfg,.yaml,.yml" />
+
+  <!-- KHUNG THÔNG BÁO -->
+  <div id="toastAlert" class="toast-alert" role="alert"></div>
 
   <script>
-    const $ = s => document.querySelector(s);
+    const $ = selector => document.querySelector(selector);
+    const $$ = selector => document.querySelectorAll(selector);
 
-    function preprocess(input, { trimEdges, caseSensitive }) {
-      let s = String(input);
-      if (trimEdges) s = s.trim();
-      if (!caseSensitive) s = s.toLocaleLowerCase('vi');
-      return s;
+    let activeInputTarget = 'textA';
+    let debounceTimer = null;
+    let lastSummaryReport = '';
+    const numberFormatter = new Intl.NumberFormat('vi-VN');
+
+    // Chặn hành vi kéo thả trượt làm trình duyệt chuyển trang
+    window.addEventListener('dragover', e => e.preventDefault());
+    window.addEventListener('drop', e => e.preventDefault());
+
+    function showToast(message) {
+      const toast = $('#toastAlert');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
     }
 
-    function firstDiffIndex(a, b) {
-      const minLen = Math.min(a.length, b.length);
-      for (let i = 0; i < minLen; i++) if (a[i] !== b[i]) return i;
-      return a.length === b.length ? -1 : minLen;
-    }
-
-    function escapeHtml(s) {
-      return String(s)
+    function escapeHtml(str) {
+      if (typeof str !== 'string') return '';
+      return str
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -284,135 +502,518 @@
         .replace(/'/g, '&#039;');
     }
 
-    function highlightDiffs(a, b) {
-      const len = Math.max(a.length, b.length);
-      let outA = '', outB = '';
-      for (let i = 0; i < len; i++) {
-        const ca = a[i] ?? '', cb = b[i] ?? '';
-        if (ca === cb) {
-          outA += escapeHtml(ca);
-          outB += escapeHtml(cb);
-        } else {
-          if (ca) outA += `<mark>${escapeHtml(ca)}</mark>`;
-          if (cb) outB += `<mark>${escapeHtml(cb)}</mark>`;
-        }
+    function cleanString(input, { trimEdges, ignoreExtraWhitespace, smartQuotes }) {
+      let s = String(input ?? '').normalize('NFC');
+      // Dọn sạch ký tự tàng hình và chuyển khoảng trắng cứng thành khoảng trắng tiêu chuẩn
+      s = s.replace(/\u00A0/g, ' ').replace(/[\u200B-\u200D\uFEFF]/g, '');
+      s = s.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+
+      if (smartQuotes) {
+        s = s.replace(/[\u201C\u201D\u00AB\u00BB]/g, '"')
+             .replace(/[\u2018\u2019]/g, "'")
+             .replace(/[\u2013\u2014]/g, '-');
       }
-      return { a: outA, b: outB };
+
+      if (ignoreExtraWhitespace) {
+        s = s.replace(/[^\S\n]+/g, ' ');
+      }
+      if (trimEdges) {
+        s = s.trim();
+      }
+      return s;
     }
 
-    function compare() {
-      const rawA = $('#strA').value;
-      const rawB = $('#strB').value;
+    function tokenizeText(text, mode) {
+      if (!text) return [];
+      if (mode === 'char') {
+        return Array.from(text);
+      }
+      // Bóc tách độc lập Unicode: từ ngữ, chữ số, dấu câu riêng biệt và khoảng trắng
+      const regex = /\p{L}+|\p{N}+|[^\s\p{L}\p{N}]|\s+/gu;
+      return text.match(regex) || [];
+    }
+
+    function isTokenEqual(tokA, tokB, caseSensitive) {
+      if (caseSensitive) {
+        return tokA === tokB;
+      }
+      return tokA.toLocaleLowerCase('vi') === tokB.toLocaleLowerCase('vi');
+    }
+
+    function computeLCSDiff(tokensA, tokensB, caseSensitive) {
+      let start = 0;
+      while (
+        start < tokensA.length &&
+        start < tokensB.length &&
+        isTokenEqual(tokensA[start], tokensB[start], caseSensitive)
+      ) {
+        start++;
+      }
+
+      let endA = tokensA.length - 1;
+      let endB = tokensB.length - 1;
+      while (
+        endA >= start &&
+        endB >= start &&
+        isTokenEqual(tokensA[endA], tokensB[endB], caseSensitive)
+      ) {
+        endA--;
+        endB--;
+      }
+
+      const midA = tokensA.slice(start, endA + 1);
+      const midB = tokensB.slice(start, endB + 1);
+
+      const n = midA.length;
+      const m = midB.length;
+
+      const midDiff = [];
+      const MAX_MATRIX_CELLS = 16000000;
+
+      if (n * m > MAX_MATRIX_CELLS) {
+        for (let idx = 0; idx < n; idx++) {
+          midDiff.push({ type: 'delete', valueA: midA[idx] });
+        }
+        for (let idx = 0; idx < m; idx++) {
+          midDiff.push({ type: 'insert', valueB: midB[idx] });
+        }
+      } else {
+        const dp = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+        for (let i = 1; i <= n; i++) {
+          for (let j = 1; j <= m; j++) {
+            if (isTokenEqual(midA[i - 1], midB[j - 1], caseSensitive)) {
+              dp[i][j] = dp[i - 1][j - 1] + 1;
+            } else {
+              dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+            }
+          }
+        }
+
+        let i = n;
+        let j = m;
+        while (i > 0 || j > 0) {
+          if (i > 0 && j > 0 && isTokenEqual(midA[i - 1], midB[j - 1], caseSensitive)) {
+            midDiff.push({ type: 'equal', valueA: midA[i - 1], valueB: midB[j - 1] });
+            i--;
+            j--;
+          } else if (j > 0 && (i === 0 || dp[i][j - 1] >= dp[i - 1][j])) {
+            midDiff.push({ type: 'insert', valueB: midB[j - 1] });
+            j--;
+          } else if (i > 0 && (j === 0 || dp[i][j - 1] < dp[i - 1][j])) {
+            midDiff.push({ type: 'delete', valueA: midA[i - 1] });
+            i--;
+          }
+        }
+        midDiff.reverse();
+      }
+
+      const diff = [];
+      for (let k = 0; k < start; k++) {
+        diff.push({ type: 'equal', valueA: tokensA[k], valueB: tokensA[k] });
+      }
+      for (let k = 0; k < midDiff.length; k++) {
+        diff.push(midDiff[k]);
+      }
+      for (let k = endA + 1; k < tokensA.length; k++) {
+        const offset = k - (endA + 1);
+        diff.push({ type: 'equal', valueA: tokensA[k], valueB: tokensB[endB + 1 + offset] });
+      }
+
+      return diff;
+    }
+
+    function formatMarkedContent(text, className) {
+      if (!text) return '';
+      let result = '';
+      const lines = text.split('\n');
+
+      for (let idx = 0; idx < lines.length; idx++) {
+        const line = lines[idx];
+        if (line.length > 0) {
+          result += `<mark class="${className}">${escapeHtml(line)}</mark>`;
+        }
+        if (idx < lines.length - 1) {
+          result += `<mark class="${className}"><span class="mark-newline">↵</span></mark>\n`;
+        }
+      }
+      return result;
+    }
+
+    function renderDiffHtml(diffOperations) {
+      let htmlA = '';
+      let htmlB = '';
+      let currentGroupA = { type: null, text: '' };
+      let currentGroupB = { type: null, text: '' };
+
+      function flushA() {
+        if (!currentGroupA.text) return;
+        if (currentGroupA.type === 'delete') {
+          htmlA += formatMarkedContent(currentGroupA.text, 'del');
+        } else {
+          htmlA += escapeHtml(currentGroupA.text);
+        }
+        currentGroupA = { type: null, text: '' };
+      }
+
+      function flushB() {
+        if (!currentGroupB.text) return;
+        if (currentGroupB.type === 'insert') {
+          htmlB += formatMarkedContent(currentGroupB.text, 'ins');
+        } else {
+          htmlB += escapeHtml(currentGroupB.text);
+        }
+        currentGroupB = { type: null, text: '' };
+      }
+
+      for (const op of diffOperations) {
+        if (op.type === 'equal') {
+          if (currentGroupA.type !== 'equal') flushA();
+          currentGroupA.type = 'equal';
+          currentGroupA.text += op.valueA;
+
+          if (currentGroupB.type !== 'equal') flushB();
+          currentGroupB.type = 'equal';
+          currentGroupB.text += op.valueB;
+        } else if (op.type === 'delete') {
+          if (currentGroupA.type !== 'delete') flushA();
+          currentGroupA.type = 'delete';
+          currentGroupA.text += op.valueA;
+        } else if (op.type === 'insert') {
+          if (currentGroupB.type !== 'insert') flushB();
+          currentGroupB.type = 'insert';
+          currentGroupB.text += op.valueB;
+        }
+      }
+      flushA();
+      flushB();
+
+      return { htmlA, htmlB };
+    }
+
+    function countWords(str) {
+      if (!str) return 0;
+      const match = str.trim().match(/\S+/gu);
+      return match ? match.length : 0;
+    }
+
+    function countLines(str) {
+      if (!str) return 0;
+      return str.split('\n').length;
+    }
+
+    function executeCompare() {
+      const rawA = $('#textA').value;
+      const rawB = $('#textB').value;
+
       const options = {
-        caseSensitive: $('#caseSensitive').checked,
-        trimEdges: $('#trimEdges').checked
+        caseSensitive: $('#optCaseSensitive').checked,
+        trimEdges: $('#optTrimEdges').checked,
+        ignoreExtraWhitespace: $('#optIgnoreExtraWhitespace').checked,
+        smartQuotes: $('#optSmartQuotes').checked,
+        diffMode: $('input[name="optDiffMode"]:checked').value
       };
 
-      if (!rawA || !rawB) {
-        $('#result').innerHTML = `<div class="status empty">Chưa nhập đủ dữ liệu để so sánh</div>`;
+      const resultBox = $('#resultOutput');
+
+      if (!rawA && !rawB) {
+        resultBox.innerHTML = `
+          <div class="status-banner status-warning">
+            <div class="status-content">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+              <span>Vui lòng nhập hoặc chọn tập tin cho cả hai văn bản A và B để bắt đầu so sánh.</span>
+            </div>
+          </div>
+        `;
+        lastSummaryReport = '';
         return;
       }
 
-      const processedA = preprocess(rawA, options);
-      const processedB = preprocess(rawB, options);
-      const idx = firstDiffIndex(processedA, processedB);
-      const isEqual = idx === -1;
+      if (!rawA || !rawB) {
+        const missingSide = !rawA ? 'A' : 'B';
+        resultBox.innerHTML = `
+          <div class="status-banner status-warning">
+            <div class="status-content">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+              <span>Văn bản ${missingSide} đang để trống. Vui lòng nhập dữ liệu để tiến hành so sánh đối chiếu.</span>
+            </div>
+          </div>
+        `;
+        lastSummaryReport = '';
+        return;
+      }
 
-      const resultDiv = $('#result');
+      const cleanA = cleanString(rawA, options);
+      const cleanB = cleanString(rawB, options);
 
-      const statusEl = `<div class="status ${isEqual ? 'match' : 'different'}">${isEqual ? 'Hai văn bản giống nhau' : 'Hai văn bản KHÁC nhau'
-        }</div>`;
-      const metaEl = isEqual ? '' : `<div class="meta">Vị trí khác đầu tiên: ${idx}</div>`;
-      const diff = highlightDiffs(processedA, processedB);
-      const previewEl = `<div class="preview">
-        <div class="panel"><h3>A: ${processedA.length} ký tự</h3>${diff.a}</div>
-        <div class="panel"><h3>B: ${processedB.length} ký tự</h3>${diff.b}</div>
-      </div>`;
+      const tokensA = tokenizeText(cleanA, options.diffMode);
+      const tokensB = tokenizeText(cleanB, options.diffMode);
 
-      resultDiv.innerHTML = statusEl + metaEl + previewEl;
+      const diffOps = computeLCSDiff(tokensA, tokensB, options.caseSensitive);
+
+      let deleteTokens = 0;
+      let insertTokens = 0;
+      let diffChunks = 0;
+      let inDiffChunk = false;
+      let onlyWhitespaceDiff = true;
+
+      for (const op of diffOps) {
+        if (op.type === 'delete') {
+          deleteTokens++;
+          if (!/^\s+$/u.test(op.valueA)) onlyWhitespaceDiff = false;
+          if (!inDiffChunk) {
+            diffChunks++;
+            inDiffChunk = true;
+          }
+        } else if (op.type === 'insert') {
+          insertTokens++;
+          if (!/^\s+$/u.test(op.valueB)) onlyWhitespaceDiff = false;
+          if (!inDiffChunk) {
+            diffChunks++;
+            inDiffChunk = true;
+          }
+        } else {
+          inDiffChunk = false;
+        }
+      }
+
+      const isIdentical = deleteTokens === 0 && insertTokens === 0;
+      const rendered = renderDiffHtml(diffOps);
+
+      const charCountA = Array.from(cleanA).length;
+      const charCountB = Array.from(cleanB).length;
+      const wordCountA = countWords(cleanA);
+      const wordCountB = countWords(cleanB);
+      const lineCountA = countLines(cleanA);
+      const lineCountB = countLines(cleanB);
+
+      let statusHtml = '';
+      if (isIdentical) {
+        statusHtml = `
+          <div class="status-banner status-match">
+            <div class="status-content">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+              <span>Hai văn bản HOÀN TOÀN TRÙNG KHỚP</span>
+            </div>
+            <button type="button" class="btn" onclick="handleCopySummary()">
+              <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+              Sao chép kết quả
+            </button>
+          </div>
+        `;
+        lastSummaryReport = `BÁO CÁO SO SÁNH VĂN BẢN\n- Kết quả: Hoàn toàn trùng khớp.\n- Văn bản A: ${charCountA} ký tự, ${wordCountA} từ, ${lineCountA} dòng.\n- Văn bản B: ${charCountB} ký tự, ${wordCountB} từ, ${lineCountB} dòng.`;
+      } else {
+        const extraNote = onlyWhitespaceDiff ? ' (Hai văn bản chỉ sai khác về khoảng trắng hoặc ngắt dòng)' : '';
+        statusHtml = `
+          <div class="status-banner status-diff">
+            <div class="status-content">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+              <span>Phát hiện sự KHÁC BIỆT giữa hai văn bản (${numberFormatter.format(diffChunks)} khối thay đổi)${extraNote}</span>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="handleCopySummary()">
+              <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+              Sao chép kết quả
+            </button>
+          </div>
+        `;
+        lastSummaryReport = `BÁO CÁO SO SÁNH VĂN BẢN\n- Kết quả: Có sự khác biệt.\n- Số khối thay đổi: ${diffChunks} khối.\n- Phần tử xoá bỏ (A): ${deleteTokens}.\n- Phần tử thêm mới (B): ${insertTokens}.\n- Văn bản A: ${charCountA} ký tự, ${wordCountA} từ, ${lineCountA} dòng.\n- Văn bản B: ${charCountB} ký tự, ${wordCountB} từ, ${lineCountB} dòng.`;
+      }
+
+      const statsHtml = `
+        <div class="stats-summary">
+          <div class="stat-card">
+            <strong>Thống kê Văn bản A:</strong><br />
+            - Ký tự: ${numberFormatter.format(charCountA)}<br />
+            - Từ: ${numberFormatter.format(wordCountA)}<br />
+            - Dòng: ${numberFormatter.format(lineCountA)}
+          </div>
+          <div class="stat-card">
+            <strong>Thống kê Văn bản B:</strong><br />
+            - Ký tự: ${numberFormatter.format(charCountB)}<br />
+            - Từ: ${numberFormatter.format(wordCountB)}<br />
+            - Dòng: ${numberFormatter.format(lineCountB)}
+          </div>
+          <div class="stat-card">
+            <strong>Chi tiết sai khác:</strong><br />
+            - Số khối thay đổi: ${numberFormatter.format(diffChunks)} khối<br />
+            - Đoạn bị xoá/thay đổi (A): ${numberFormatter.format(deleteTokens)} ${options.diffMode === 'word' ? 'từ/dấu' : 'ký tự'}<br />
+            - Đoạn được thêm mới (B): ${numberFormatter.format(insertTokens)} ${options.diffMode === 'word' ? 'từ/dấu' : 'ký tự'}
+          </div>
+        </div>
+      `;
+
+      const previewHtml = `
+        <div class="preview-grid">
+          <div class="diff-panel">
+            <h3>Văn bản A (Đã xoá / Gốc)</h3>
+            <div class="diff-content">${rendered.htmlA || '<em>(Trống)</em>'}</div>
+          </div>
+          <div class="diff-panel">
+            <h3>Văn bản B (Đã thêm / Mới)</h3>
+            <div class="diff-content">${rendered.htmlB || '<em>(Trống)</em>'}</div>
+          </div>
+        </div>
+      `;
+
+      resultBox.innerHTML = statusHtml + statsHtml + previewHtml;
     }
 
-    // Tự động so sánh khi nhập/đổi tùy chọn
-    ['input', 'change'].forEach(evt => {
-      $('#strA').addEventListener(evt, compare);
-      $('#strB').addEventListener(evt, compare);
-      $('#caseSensitive').addEventListener(evt, compare);
-      $('#trimEdges').addEventListener(evt, compare);
-    });
-
-    compare(); // Khởi tạo giao diện
-
-    function openFile(targetId) {
-      const fileInput = $('#fileInput');
+    function triggerFileInput(targetId) {
+      activeInputTarget = targetId;
+      const fileInput = $('#sharedFileInput');
       fileInput.value = '';
-      fileInput.onchange = () => {
-        const file = fileInput.files && fileInput.files[0];
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = e => {
-          const content = String(e.target.result);
-          document.getElementById(targetId).value = content;
-          compare();
-        };
-        reader.readAsText(file, 'utf-8');
-      };
       fileInput.click();
     }
 
-    function clearText(targetId) {
-      const el = document.getElementById(targetId);
-      el.value = '';
-      compare();
-      el.focus();
-    }
+    $('#sharedFileInput').addEventListener('change', event => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
 
-    async function pasteText(targetId) {
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('Tập tin vượt quá 5MB. Vui lòng chọn tập tin nhỏ hơn.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = e => {
+        const content = String(e.target.result ?? '');
+        const targetElement = document.getElementById(activeInputTarget);
+        if (targetElement) {
+          targetElement.value = content;
+          executeCompare();
+        }
+      };
+      reader.onerror = () => {
+        showToast('Lỗi: Không thể đọc tập tin đã chọn.');
+      };
+      reader.readAsText(file, 'utf-8');
+    });
+
+    async function handlePasteText(targetId) {
+      const targetElement = document.getElementById(targetId);
+      if (!targetElement) return;
+
       try {
+        if (!navigator.clipboard || !navigator.clipboard.readText) {
+          throw new Error('Trình duyệt không hỗ trợ truy cập Clipboard');
+        }
         const text = await navigator.clipboard.readText();
-        const el = document.getElementById(targetId);
-        el.value = text;
-        compare();
-        el.focus();
+        targetElement.value = text;
+        executeCompare();
+        targetElement.focus();
       } catch (err) {
-        console.error('Không thể đọc dữ liệu từ clipboard: ', err);
+        showToast('Không thể dán tự động. Vui lòng bấm chuột phải hoặc nhấn phím Ctrl+V.');
+        targetElement.focus();
       }
     }
 
-    // Xử lý kéo thả file vào ô nhập
-    ['strA', 'strB'].forEach(id => {
+    async function handleCopySummary() {
+      if (!lastSummaryReport) return;
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          throw new Error('Clipboard không khả dụng');
+        }
+        await navigator.clipboard.writeText(lastSummaryReport);
+        showToast('Đã sao chép tóm tắt kết quả vào Clipboard.');
+      } catch (err) {
+        showToast('Không thể sao chép tự động. Trình duyệt đã chặn quyền truy cập Clipboard.');
+      }
+    }
+
+    function handleClearText(targetId) {
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        targetElement.value = '';
+        executeCompare();
+        targetElement.focus();
+      }
+    }
+
+    function handleSwapTexts() {
+      const elA = $('#textA');
+      const elB = $('#textB');
+      const temp = elA.value;
+      elA.value = elB.value;
+      elB.value = temp;
+      executeCompare();
+      showToast('Đã hoán đổi vị trí hai văn bản.');
+    }
+
+    function handleClearAll() {
+      $('#textA').value = '';
+      $('#textB').value = '';
+      executeCompare();
+      $('#textA').focus();
+    }
+
+    ['textA', 'textB'].forEach(id => {
       const textarea = document.getElementById(id);
+      let dragCounter = 0;
 
       textarea.addEventListener('dragenter', e => {
         e.preventDefault();
+        dragCounter++;
         textarea.classList.add('drag-over');
       });
 
       textarea.addEventListener('dragover', e => {
         e.preventDefault();
-        textarea.classList.add('drag-over');
       });
 
       textarea.addEventListener('dragleave', () => {
-        textarea.classList.remove('drag-over');
+        dragCounter--;
+        if (dragCounter <= 0) {
+          dragCounter = 0;
+          textarea.classList.remove('drag-over');
+        }
       });
 
       textarea.addEventListener('drop', e => {
         e.preventDefault();
+        dragCounter = 0;
         textarea.classList.remove('drag-over');
 
-        const file = e.dataTransfer.files && e.dataTransfer.files[0];
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = evt => {
-          textarea.value = String(evt.target.result);
-          compare();
-        };
-        reader.readAsText(file, 'utf-8');
+        if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          const file = e.dataTransfer.files[0];
+          if (file.size > 5 * 1024 * 1024) {
+            showToast('Tập tin kéo thả vượt quá 5MB.');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = evt => {
+            textarea.value = String(evt.target.result ?? '');
+            executeCompare();
+          };
+          reader.onerror = () => {
+            showToast('Lỗi: Không thể đọc nội dung tập tin kéo thả.');
+          };
+          reader.readAsText(file, 'utf-8');
+        } else {
+          const droppedText = e.dataTransfer.getData('text');
+          if (droppedText) {
+            textarea.value = droppedText;
+            executeCompare();
+          }
+        }
       });
     });
+
+    function debounceCompare() {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(executeCompare, 200);
+    }
+
+    $('#textA').addEventListener('input', debounceCompare);
+    $('#textB').addEventListener('input', debounceCompare);
+
+    ['optCaseSensitive', 'optTrimEdges', 'optIgnoreExtraWhitespace', 'optSmartQuotes'].forEach(id => {
+      $(`#${id}`).addEventListener('change', executeCompare);
+    });
+
+    $$('input[name="optDiffMode"]').forEach(radio => {
+      radio.addEventListener('change', executeCompare);
+    });
+
+    executeCompare();
   </script>
 </body>
-
 </html>
